@@ -102,7 +102,8 @@ impl Builder {
                                 html.marker_hr(1); // initiate move (> div > hr:first-child)
                                 html.div("acc", |html |{ // accept move (> div > div:nth-child(2))
                                     // html.marker_hr(1); // accept move available (> div > div:nth-child(2) > hr:first-child)
-                                    html.marker_hr(1); // accept move occupied  (> div > div:nth-child(2) > hr:last-child)
+                                    html.marker_hr(1); // accept move occupied  (> div > div:nth-child(2) > hr:first-child)
+                                    html.marker_hr(1); // accept move apple  (> div > div:nth-child(2) > hr:last-child)
                                 });
                                 html.marker_hr(1); // clear!! (> div > hr:nth-child(3))
                             });

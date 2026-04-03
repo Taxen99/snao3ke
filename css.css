@@ -1,0 +1,74 @@
+.rotate {
+	counter-reset: foo;
+	position: absolute;
+	top: 10em;
+	left: 10em;
+	transition: transform 0s linear 1000000s;
+	transform-origin: top left;
+}
+
+.rotate > p {
+	background-color: blue;
+	color: white;
+	width: 100px;
+	counter-increment: foo;
+	position: absolute;
+	height: 30px;
+	transform-origin: top left;
+	margin: 0;
+}
+
+.rotate > p:nth-child(1) {
+	transform: rotateZ(calc(36deg * 1));
+}
+.rotate > p:nth-child(2) {
+	transform: rotateZ(calc(36deg * 2));
+}
+.rotate > p:nth-child(3) {
+	transform: rotateZ(calc(36deg * 3));
+}
+.rotate > p:nth-child(4) {
+	transform: rotateZ(calc(36deg * 4));
+}
+.rotate > p:nth-child(5) {
+	transform: rotateZ(calc(36deg * 5));
+}
+.rotate > p:nth-child(6) {
+	transform: rotateZ(calc(36deg * 6));
+}
+.rotate > p:nth-child(7) {
+	transform: rotateZ(calc(36deg * 7));
+}
+.rotate > p:nth-child(8) {
+	transform: rotateZ(calc(36deg * 8));
+}
+.rotate > p:nth-child(9) {
+	transform: rotateZ(calc(36deg * 9));
+}
+.rotate > p:nth-child(10) {
+	transform: rotateZ(calc(36deg * 10));
+}
+
+.rotate > p::after {
+  content: "Item " counter(foo);
+}
+
+body:has(.input:hover) .rotate {
+	transition: transform 1s linear;
+	transform: rotateZ(calc(2147483deg));
+	/* background: red; */
+}
+
+.input {
+	width: 100px;
+	height: 100px;
+	background-color: red;
+	transition: top 0s linear 1000000s;
+	position: relative;
+	top: 10px;
+}
+
+.input:hover {
+	transition: top 0s linear 0.5s;
+	top: 1000px;
+}
