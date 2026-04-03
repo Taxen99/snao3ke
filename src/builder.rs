@@ -63,6 +63,7 @@ impl Builder {
                             html.div("", |html| {
                                 html.marker_hr(1); // initiate move (> div > hr:first-child)
                                 html.marker_hr(1); // accept move (> div > hr:nth-child(2))
+                                html.marker_hr(1); // clear!! (> div > hr:nth-child(3))
                             });
                         });
                     }
