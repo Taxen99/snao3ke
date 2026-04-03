@@ -94,12 +94,16 @@ impl Builder {
         html.div("segments", |html| {
             for row in 0..GRID_W as usize {
                 html.div("row", |html| {
+                    // TODO: we should "rework" this to absolutely minimize selector stress (ie figure out if/where we should use clasess to improve performance/decrease size)
                     for col in 0..GRID_W as usize {
                         html.div("", |html| {
                             html.marker_hr(1); // visual (> hr)
                             html.div("", |html| {
                                 html.marker_hr(1); // initiate move (> div > hr:first-child)
-                                html.marker_hr(1); // accept move (> div > hr:nth-child(2))
+                                html.div("acc", |html |{ // accept move (> div > div:nth-child(2))
+                                    // html.marker_hr(1); // accept move available (> div > div:nth-child(2) > hr:first-child)
+                                    html.marker_hr(1); // accept move occupied  (> div > div:nth-child(2) > hr:last-child)
+                                });
                                 html.marker_hr(1); // clear!! (> div > hr:nth-child(3))
                             });
                         });
@@ -114,7 +118,7 @@ impl Builder {
                     if let Some(val) = val {
                         css.push_str(&format!(
                             r##"
-                                .game:has({2}):has(.row > div:nth-child({0}) > div > hr:first-child:hover) .row > div:nth-child({1}) > div > hr:nth-child(2) {{
+                                .game:has({2}):has(.row > div:nth-child({0}) > div > hr:first-child:hover) .row > div:nth-child({1}) > div > div:nth-child(2) {{
                                     max-height: 500vh;
                                 }}
                             "##,
@@ -135,7 +139,7 @@ impl Builder {
                     if let Some(val) = val {
                         css.push_str(&format!(
                             r##"
-                                .game:has({2}):has(.row:nth-child({0}) > div > div > hr:first-child:hover) .row:nth-child({1}) > div > div > hr:nth-child(2) {{
+                                .game:has({2}):has(.row:nth-child({0}) > div > div > hr:first-child:hover) .row:nth-child({1}) > div > div > div:nth-child(2) {{
                                     transition: max-height 0s;
                                 }}
                             "##,

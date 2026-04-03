@@ -65,13 +65,29 @@ hr {
 	position: absolute;
 	inset: -300vw;
 }
-.row > div > div > hr:nth-child(2) {
+/*.row > div > div > div:nth-child(2)*/ .acc {
 	transition: max-height +transmax;
 	max-height: 0.001px;
 	/* max-width: 0.001px; */
 	position: absolute;
 	inset: -300vw;
+	overflow: hidden;
 }
+/* .acc > hr:first-child {
+	position: absolute;
+	inset: 0;
+} */
+.acc > hr {
+	position: absolute;
+	inset: 0;
+	transform: scale(0.001);
+	transition: transform +transmax;
+}
+.game:has(.acc > hr:hover) .die {
+	transition: 0s;
+	transform: scale(1.0);
+}
+
 .row > div > div > hr:nth-child(3) {
 	transition: max-height +transmax;
 	max-height: 0.001px;
@@ -84,30 +100,34 @@ hr {
 	transition: z-index 214748s linear;
 	z-index: 2147483640;
 }
-
-.game:has(.onload:hover) .row:first-child > div:nth-child(1) > hr:first-child {
-	transform: scale(1.0);
-}
-.game:has(.onload:hover) .row:first-child > div:nth-child(2) > hr:first-child {
-	transform: scale(1.0);
-}
-.game:has(.onload:hover) .row:first-child > div:nth-child(3) > hr:first-child {
+/* TODO: don't use :is here probably? slow? */
+.game:has(.onload:hover) .row:first-child > div:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) :is(hr:first-child, div > .acc > hr) {
+	transition: 0s;
 	transform: scale(1.0);
 }
 .game:has(.onload:hover) .row:first-child > div:nth-child(1) > div {
-	z-index: 1000300000;
+	z-index: 1000600000;
 }
 .game:has(.onload:hover) .row:first-child > div:nth-child(2) > div {
-	z-index: 1000200000;
+	z-index: 1000500000;
 }
 .game:has(.onload:hover) .row:first-child > div:nth-child(3) > div {
+	z-index: 1000400000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(4) > div {
+	z-index: 1000300000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(5) > div {
+	z-index: 1000200000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(6) > div {
 	z-index: 1000100000;
 }
 .game:has(.onload:hover) .row > div > div {
 	z-index: 0;
 	transition: z-index 0s;
 }
-.game:has(.onload:hover) .row:first-child > div:nth-child(3) > div > hr:first-child {
+.game:has(.onload:hover) .row:first-child > div:nth-child(6) > div > hr:first-child {
 	max-height: 500vh;
 	transition: max-height 0s, max-width +transmax;
 }
@@ -117,28 +137,28 @@ hr {
 }
 
 
-.row > div > div > hr:nth-child(2):hover {
+.row > div > div > div:nth-child(2):hover {
 	transition: max-height 0s;
 	max-height: 0px;
 }
-.row > div:has(> div > hr:nth-child(2):hover) > hr:first-child {
+.row > div:has(> div > div:nth-child(2):hover) :is(hr:first-child, div > .acc > hr) {
 	transition: transform 0s;
 	transform: scale(1.0);
 }
-.row > div > div:has(> hr:nth-child(2):hover) {
+.row > div > div:has(> div:nth-child(2):hover) {
 	transition: z-index 0s;
 	z-index: 1000000000;
 }
-.row > div > div:has(> hr:nth-child(2):hover) > hr:first-child {
+.row > div > div:has(> div:nth-child(2):hover) > hr:first-child {
 	/* NOTE: the selector below is more specific! */
 	max-height: 500vh !important;
 }
-.game:has(.row > div > div > hr:nth-child(2):hover) .row > div > div > hr:first-child {
+.game:has(.row > div > div > div:nth-child(2):hover) .row > div > div > hr:first-child {
 	transition: max-height 0s, max-width +transmax;
 	max-height: 0px;
 }
 /*deletion!*/
-.game:has(.row > div > div > hr:nth-child(2):hover) .row > div > div > hr:nth-child(3) {
+.game:has(.row > div > div > div:nth-child(2):hover) .row > div > div > hr:nth-child(3) {
 	transition: max-height 0s;
 	max-height: 1000vh;
 }
@@ -151,7 +171,7 @@ hr {
 	transition: z-index 0s;
 	z-index: 0;
 }
-.row > div:has(div > hr:nth-child(3):hover) > hr:first-child {
+.row > div:has(div > hr:nth-child(3):hover) :is(hr:first-child, div > .acc > hr) {
 	transition: transform 0s;
 	transform: scale(0.0);
 }
