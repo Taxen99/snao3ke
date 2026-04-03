@@ -1,0 +1,65 @@
+body {
+	margin: 0;
+	padding: 0;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:where(.outerest *), .outerest {
+	margin: 0;
+	padding: 0;
+}
+
+.outerest {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+.game {
+	position: relative;
+	user-select: none;
+	font: medium sans-serif;
+	/* background-color: red; */
+	width: 512px;
+	height: 512px;
+	/* overflow: hidden; */
+	z-index: 1;
+}
+
+.debug {
+	position: absolute;
+	background-color: white;
+	z-index: 210000000;
+	font-size: large;
+}
+.debug::after {
+	transition: content +transmax;
+	transition-behavior: allow-discrete;
+	content: "none";
+}
+/* .debug:active:after {
+	transition: content 0s;
+	content: "foo";
+}
+body:has(.debug2:active) .debug::after {
+	transition: content 0s;
+	content: "barrr";
+} */
+
+.onload {
+	position: absolute;
+	inset: 0;
+	z-index: 2147483647;
+	transition: z-index +transmax;
+	background-color: #ac2b2b22;
+}
+
+.onload:hover {
+	transition: z-index 0s linear 0s;
+	z-index: -1000000;
+}

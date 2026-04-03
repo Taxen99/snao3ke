@@ -1,0 +1,169 @@
+.dbggrid {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+hr {
+	border: none;
+}
+
+.dbggrid hr {
+	min-width: 64px;
+	height: 64px;
+	background-color: aqua;
+}
+
+.dbggrid hr:nth-child(3n) {
+	background-color: red;
+}
+.dbggrid hr:nth-child(3n + 1) {
+	background-color: yellowgreen;
+}
+
+
+.segments {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.row {
+	min-width: 512px;
+	height: 64px;
+	display: flex;
+}
+
+.row > div {
+	min-width: 64px;
+	height: 64px;
+	/**/
+	position: relative;
+	transition: z-index +transmax;
+	z-index: 68;
+}
+
+.row > div > hr:first-child {
+	width: 100%;
+	height: 100%;
+	background-color: darkblue;
+	opacity: 0.3;
+	outline: 1px dotted black;
+}
+
+.row > div > div > hr:first-child {
+	/*TODO: use transforms instead! use as many transforms as possible? */
+	transition: max-height +transmax, max-width +transmax;
+	max-height: 0.001px;
+	max-width: 0.001px;
+	position: absolute;
+	inset: -300vw;
+}
+.row > div > div > hr:nth-child(2) {
+	transition: max-height +transmax;
+	max-height: 0.001px;
+	/* max-width: 0.001px; */
+	position: absolute;
+	inset: -300vw;
+}
+.row > div > div {
+	position: absolute;
+	transition: z-index 214748s linear;
+	z-index: 2147483640;
+}
+
+.game:has(.onload:hover) .row:first-child > div:nth-child(1) {
+	z-index: 10;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(2) {
+	z-index: 10;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(3) {
+	z-index: 10;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(1) > div {
+	z-index: 10000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(2) > div {
+	z-index: 20000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(3) > div {
+	z-index: 30000;
+}
+.game:has(.onload:hover) .row:first-child > div:nth-child(3) > div > hr:first-child {
+	max-height: 500vh;
+	transition: max-height 0s, max-width +transmax;
+}
+.game:has(.onload:hover) .row > div {
+	z-index: -10;
+	transition: z-index 0s;
+}
+
+
+/* .row > div > div > hr:nth-child(2):hover {
+	transition: max-height 0s;
+	max-height: 0px;
+} */
+.row > div:has(> div > hr:nth-child(2):hover) {
+	transition: z-index 0s;
+	z-index: 10;
+}
+.row > div > div:has(> hr:nth-child(2):hover) {
+	transition: z-index 0s;
+	z-index: 1000;
+}
+.row > div > div:has(> hr:nth-child(2):hover) > hr:first-child {
+	max-height: 500vh;
+}
+.game:has(.row > div > div > hr:nth-child(2):hover) .row > div > div > hr:first-child {
+	transition: max-height 0s, max-width +transmax;
+	max-height: 0px;
+}
+
+
+/*TODO: now we want to trigger the deletion of the last thingy, and set the new to the current*/
+/*FIXME: we need to disable the moving state by resetting max-width of first-child*/
+
+.game:has(.row > div > div > hr:first-child:hover) .row > div > div > hr:first-child {
+	transition: 0s;
+	max-width: 0px;
+	max-height: 0px;
+}
+
+
+/* .game:has(.onload:hover) .segments > div > div > hr:first-child {
+	max-height: 0px;
+	transition: max-height 0s;
+} */
+
+/*
+
+AAAA
+AAAA
+AAAA
+AAAA
+
+OO
+ O
+ O0
+
+
+
+*/
+
+.moveright {
+	position: absolute;
+	top: 600px;
+	transition: top +transmax;
+}
+
+.game:has(.moveright:hover) .row > div > div > hr:first-child {
+	transition: max-height +transmax, max-width 0s;
+	max-width: 500vw;
+}
+.moveright:hover {
+	transition: 0s;
+	top: -1000px;
+}
