@@ -1,3 +1,5 @@
+use crate::html;
+
 #[derive(Debug)]
 pub struct HtmlBuilder<'a> {
     buf: &'a mut String,
@@ -16,6 +18,18 @@ impl<'a> HtmlBuilder<'a> {
     //         self.buf.push_str("<img>");
     //     }
     // }
+    pub fn anchor_target(&mut self, target: impl AsRef<str>) {
+        self.buf
+            .push_str(&format!(r#"<a class="{0}" id="{0}"></a>"#, target.as_ref()));
+    }
+    pub fn a(&mut self, class: impl AsRef<str>, href: impl AsRef<str>, content: impl AsRef<str>) {
+        self.buf.push_str(&format!(
+            r#"<a class="{}" href="{}">{}</a>"#,
+            class.as_ref(),
+            href.as_ref(),
+            content.as_ref()
+        ));
+    }
     pub fn marker_hr(&mut self, count: usize) {
         for _ in 0..count {
             self.buf.push_str("<hr>");

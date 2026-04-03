@@ -42,14 +42,6 @@ body {
 	transition-behavior: allow-discrete;
 	content: "none";
 }
-/* .debug:active:after {
-	transition: content 0s;
-	content: "foo";
-}
-body:has(.debug2:active) .debug::after {
-	transition: content 0s;
-	content: "barrr";
-} */
 
 .onload {
 	position: absolute;

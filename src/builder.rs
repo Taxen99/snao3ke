@@ -22,6 +22,30 @@ fn post_css(mut css: String) -> String {
 
 const GRID_W: i32 = 8;
 
+// bad name. this is the neighbor row/col-indices for each direction
+// struct DirectionIndices {
+//     left: Option<usize>,
+//     right: Option<usize>,
+//     up: Option<usize>,
+//     down: Option<usize>,
+// }
+// impl DirectionIndices {
+//     fn iterate(&self) -> Vec<(String, Option<usize>)> {
+//         vec![
+//             ("left".into(), self.left),
+//             ("right".into(), self.right),
+//             ("up".into(), self.up),
+//             ("down".into(), self.down),
+//         ]
+//     }
+// }
+// fn get_new_indices_from_row(row: usize) -> DirectionIndices {
+//     DirectionIndices {
+//         left: row,
+//         right: row,
+//     }
+// }
+
 struct Builder {}
 impl Builder {
     fn build(self) -> (String, String) {
@@ -36,12 +60,22 @@ impl Builder {
         html.div("outerest", |html| {
             html.div("game", |html| {
                 //
+                html.anchor_target("left");
+                html.anchor_target("right");
+                html.anchor_target("up");
+                html.anchor_target("down");
                 html.div("onload", |_| ());
                 self.emit_dbg_grid(html, css);
                 self.emit_segments(html, css);
                 // html.div("dbg", |html| {})
                 html.p_text("debug", "FOO: ");
-                html.p_text("moveright", "Moveright :)");
+                html.div("bottom-box", |html| {
+                    html.p_text("moveright", "Move :)");
+                    html.a("", "#left", "left");
+                    html.a("", "#right", "right");
+                    html.a("", "#up", "up");
+                    html.a("", "#down", "down");
+                });
             });
         });
         // html.p_text("debug2", "FOO: ");
@@ -68,23 +102,41 @@ impl Builder {
                         });
                     }
                 });
-                // NOTE: we assume GRID_W is width AND height here
-                css.push_str(&format!(
-                    r##"
-                        .game:has(.row > div:nth-child({0}) > div > hr:first-child:hover) .row > div:nth-child({1}) > div > hr:nth-child(2) {{
-                            max-height: 500vh;
-                        }}
-                    "##,
-                        row + 1, row + 2 /* fix this!! NOTE: row here is actually col */
-                ));
-                css.push_str(&format!(
-                    r##"
-                        .game:has(.row:nth-child({0}) > div > div > hr:first-child:hover) .row:nth-child({1}) > div > div > hr:nth-child(2) {{
-                            transition: max-height 0s;
-                        }}
-                    "##,
-                        row + 1, row + 1 /* fix this!! */
-                ));
+            }
+            // NOTE: we assume GRID_W is width AND height here
+            for index in 0..GRID_W as usize {
+                let add_col_handler = |dir_sel: &str, val: Option<usize>, css: &mut String| {
+                    if let Some(val) = val {
+                        css.push_str(&format!(
+                            r##"
+                                .game:has({2}):has(.row > div:nth-child({0}) > div > hr:first-child:hover) .row > div:nth-child({1}) > div > hr:nth-child(2) {{
+                                    max-height: 500vh;
+                                }}
+                            "##,
+                            index + 1, val + 1, dir_sel
+                        ));
+                    }
+                };
+                let add_row_handler = |dir_sel: &str, val: Option<usize>, css: &mut String| {
+                    if let Some(val) = val {
+                        css.push_str(&format!(
+                            r##"
+                                .game:has({2}):has(.row:nth-child({0}) > div > div > hr:first-child:hover) .row:nth-child({1}) > div > div > hr:nth-child(2) {{
+                                    transition: max-height 0s;
+                                }}
+                            "##,
+                                index + 1, val + 1, dir_sel
+                        ));
+                    }
+                };
+                add_col_handler(":is(.up:target, .down:target)", Some(index), css);
+                add_row_handler(":is(.left:target, .right:target)", Some(index), css);
+
+                add_col_handler(".left:target", index.checked_sub(1), css);
+                add_col_handler(".right:target", if index == GRID_W as usize - 1 { None } else { Some(index + 1) }, css);
+
+                add_row_handler(".up:target", index.checked_sub(1), css);
+                add_row_handler(".down:target", if index == GRID_W as usize - 1 { None } else { Some(index + 1) }, css);
             }
             // for i in 0..(GRID_W * GRID_W) as usize {
 

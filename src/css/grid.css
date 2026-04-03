@@ -49,7 +49,8 @@ hr {
 	width: 100%;
 	height: 100%;
 	background-color: darkblue;
-	opacity: 0.3;
+	opacity: 0.7;
+	background-color: black;
 	outline: 1px dotted black;
 	/* TODO: use transform instead */
 	transition: transform +transmax;
@@ -186,9 +187,14 @@ OO
 
 */
 
-.moveright {
+.bottom-box {
 	position: absolute;
 	top: 600px;
+}
+
+.moveright {
+	position: relative;
+	top: 0px;
 	transition: top 0s linear 1s;
 }
 
@@ -198,5 +204,5 @@ OO
 }
 .moveright:hover {
 	transition: 0s;
-	top: -1000px;
+	top: -10000px;
 }
