@@ -10,6 +10,9 @@ impl<'a> From<&'a mut String> for HtmlBuilder<'a> {
     }
 }
 impl<'a> HtmlBuilder<'a> {
+    pub fn buf(&mut self) -> &mut String {
+        self.buf
+    }
     pub fn div(&mut self, class: impl AsRef<str>, mut cb: impl FnMut(&mut HtmlBuilder)) {
         emit_div(self.buf, class.as_ref(), |buf| cb(&mut HtmlBuilder { buf }));
     }

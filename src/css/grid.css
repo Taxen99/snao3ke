@@ -206,3 +206,15 @@ OO
 	transition: 0s;
 	top: -10000px;
 }
+
+/* Death */
+
+.die {
+	position: absolute;
+	inset: 0;
+	z-index: 2147483641;
+	transform: scale(0.0);
+	background-color: burlywood;
+	color: black;
+	transition: transform +transmax;
+}

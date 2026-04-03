@@ -60,6 +60,9 @@ impl Builder {
         html.div("outerest", |html| {
             html.div("game", |html| {
                 //
+                html.div("die", |html| {
+                    html.buf().push_str("<h1>Thou Hast Died</h1>");
+                });
                 html.anchor_target("left");
                 html.anchor_target("right");
                 html.anchor_target("up");
@@ -104,6 +107,8 @@ impl Builder {
                 });
             }
             // NOTE: we assume GRID_W is width AND height here
+            // TODO: move combining can happen here!! but might be more trouble than it's work
+            // let mut die_rules = Vec::new()
             for index in 0..GRID_W as usize {
                 let add_col_handler = |dir_sel: &str, val: Option<usize>, css: &mut String| {
                     if let Some(val) = val {
@@ -114,6 +119,15 @@ impl Builder {
                                 }}
                             "##,
                             index + 1, val + 1, dir_sel
+                        ));
+                    } else {
+                        css.push_str(&format!(
+                            r##"
+                                .game:has({1}):has(.row > div:nth-child({0}) > div > hr:first-child:hover) .die {{
+                                    transition: 0s; transform: scale(1.0);
+                                }}
+                            "##,
+                            index + 1, dir_sel
                         ));
                     }
                 };
@@ -127,6 +141,16 @@ impl Builder {
                             "##,
                                 index + 1, val + 1, dir_sel
                         ));
+                    } else {
+                        css.push_str(&format!(
+                            r##"
+                                .game:has({1}):has(.row:nth-child({0}) > div > div > hr:first-child:hover) .die {{
+                                    transition: 0s; transform: scale(1.0);
+                                }}
+                            "##,
+                                index + 1, dir_sel
+                        ));
+
                     }
                 };
                 add_col_handler(":is(.up:target, .down:target)", Some(index), css);
