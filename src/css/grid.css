@@ -138,7 +138,7 @@ hr {
 }
 .game:has(.onload:hover) .row > div > div > hr:nth-child(3) {
 	z-index: 0;
-	transition: z-index 0s;
+	transition: max-height +transmax, z-index 0s;
 }
 .game:has(.onload:hover) .row:first-child > div:nth-child(6) > div > hr:first-child {
 	max-height: 500vh;
@@ -159,7 +159,7 @@ hr {
 	transform: scale(1.0);
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:nth-child(3) {
-	transition: z-index 0s;
+	transition: max-height +transmax, z-index 0s;
 	z-index: 1000000000;
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:first-child {
@@ -172,16 +172,16 @@ hr {
 }
 /*deletion!*/
 .game:has(.row > div > div > div:nth-child(2):hover):not(:has(.row > div > div > div:nth-child(2) > hr:last-child:hover)) .row > div > div > hr:nth-child(3) {
-	transition: max-height 0s;
+	transition: max-height 0s, z-index 214748s linear;
 	max-height: 1000vh;
 }
 
 .game:has(.row > div > div > hr:nth-child(3):hover) .row > div > div > hr:nth-child(3) {
-	transition: max-height 0s;
+	transition: max-height 0s, z-index 214748s linear;
 	max-height: 0px;
 }
 .row > div > div:has( > hr:nth-child(3):hover) > hr:nth-child(3) {
-	transition: z-index 0s;
+	transition: max-height 0s, z-index 0s !important;
 	z-index: 0;
 }
 .row > div:has(div > hr:nth-child(3):hover) :is(hr:first-child, div > .acc > hr:first-child) {
