@@ -20,7 +20,7 @@ fn post_css(mut css: String) -> String {
     css
 }
 
-const GRID_W: i32 = 8;
+const GRID_W: usize = 8;
 
 // bad name. this is the neighbor row/col-indices for each direction
 // struct DirectionIndices {
@@ -98,6 +98,7 @@ impl Builder {
                     for col in 0..GRID_W as usize {
                         html.div("", |html| {
                             html.marker_hr(1); // visual (> hr)
+                            /* TODO: what does this div do???? */
                             html.div("", |html| {
                                 html.marker_hr(1); // initiate move (> div > hr:first-child)
                                 html.div("acc", |html |{ // accept move (> div > div:nth-child(2))
@@ -106,6 +107,21 @@ impl Builder {
                                     html.marker_hr(1); // accept move apple  (> div > div:nth-child(2) > hr:last-child)
                                 });
                                 html.marker_hr(1); // clear!! (> div > hr:nth-child(3))
+                                html.div("spiin", |html| {
+                                    /* use hr here after first-child thingy bug fixme is fixed*/
+                                    html.div("", |_|());
+                                }); // (> div > div:nth-child(4))
+                                let index = row * GRID_W + col;
+                                css.push_str(&format!(
+                                    r#"
+                                    .row:nth-child({0}) > div:nth-child({1}) > div > div:nth-child(4) > div {{
+                                        transform: rotate({2}deg);
+                                    }}
+                                "#,
+                                    row + 1,
+                                    col + 1,
+                                    (index as f32 / (GRID_W * GRID_W) as f32) * 360.0
+                                ));
                             });
                         });
                     }

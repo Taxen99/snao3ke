@@ -105,7 +105,7 @@ hr {
 	transition: z-index 214748s linear;
 	z-index: 2147483640;
 } */
-/* TODO: don't use :is here probably? slow? */
+/* TODO: don't use :is here probably? slow? */ /*FIXME: THIS IS A BUG I REPEAT THIS IS A BUG! :is(hr:first-child, ...) could target deeper nested shit!!!!!!!!!)*/
 .game:has(.onload:hover) .row:first-child > div:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) :is(hr:first-child, div > .acc > hr:first-child) {
 	transition: 0s;
 	transform: scale(1.0);
@@ -128,14 +128,14 @@ hr {
 .game:has(.onload:hover) .row:first-child > div:nth-child(6) > div > hr:nth-child(3) {
 	z-index: 1000100000;
 }
-.game:has(.onload:hover) .row:first-child > div:nth-child(8) > div > .acc > hr:last-child {
+/*.game:has(.onload:hover) .row:first-child > div:nth-child(8) > div > .acc > hr:last-child {
 	transition: transform 0s;
 	transform: scale(1.0);
 }
 .row:first-child > div:nth-child(8) > hr {
 	transform: scale(1.1) !important;
 	background-color: red;
-}
+}*/
 .game:has(.onload:hover) .row > div > div > hr:nth-child(3) {
 	z-index: 0;
 	transition: max-height +transmax, z-index 0s;
@@ -159,7 +159,7 @@ hr {
 	transform: scale(1.0);
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:nth-child(3) {
-	/* transition: max-height +transmax, z-index 0s; */ /*NOTE: this is done below. and it works because css id weird*/
+	transition: max-height +transmax, z-index 0s;
 	z-index: 1000000000;
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:first-child {
@@ -188,10 +188,19 @@ hr {
 	transition: transform 0s;
 	transform: scale(0.0);
 }
+/*spawn spinner*/
+.game:has(.row > div > div > div:nth-child(2) > hr:last-child:hover) .spiin > div {
+	transition: max-height 0s;
+	max-height: 100vh;
+}
+/*delete food*/
+.row > div > div > div:nth-child(2) > hr:last-child:hover {
+	transition: transform 0s;
+	transform: scale(0.0);
+}
 
 
-/*TODO: now we want to trigger the deletion of the last thingy, and set the new to the current*/
-/*FIXME: we need to disable the moving state by resetting max-width of first-child*/
+/*some resetting*/
 
 .game:has(.row > div > div > hr:first-child:hover) .row > div > div > hr:first-child {
 	transition: 0s;
@@ -250,4 +259,53 @@ OO
 	background-color: burlywood;
 	color: black;
 	transition: transform +transmax;
+}
+
+/* spiin */
+
+.spiin {
+	position: absolute;
+	/* z-index: 2; */
+	transition: transform 36000s linear;
+	transform: rotateZ(2147483647deg);
+	z-index: 0;
+}
+.spiin > div {
+	position: absolute;
+	transition: max-height +transmax;
+	max-height: 0.001px;
+
+	background-color: blue;
+	color: white;
+	width: 1000vw;
+	counter-increment: foo;
+	position: absolute;
+	height: 30px;
+	transform-origin: top left;
+	margin: 0;
+}
+
+.game:has(.onload:hover) .spiin {
+	transition: transform 0s;
+	transform: rotateZ(1deg);
+}
+.game:has(.onload:hover) .spiin > div {
+	transition: max-height 0s;
+	max-height: 100vh;
+}
+
+.game:has(.spiin:hover) .spiin > div {
+	transition: max-height 0s;
+	max-height: 0px;
+}
+
+/* spawning food */
+
+.row > div > div:has(> .spiin:hover) > .acc > hr:last-child {
+	transition: transform 0s;
+	transform: scale(1.0);
+}
+.row > div:has(> div > .spiin:hover) > hr {
+	transition: transform 0s;
+	transform: scale(1.1);
 }
