@@ -110,6 +110,10 @@ hr {
 	transition: 0s;
 	transform: scale(1.0);
 }
+.game:has(.onload:hover) .row:first-child > div:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) div > .spiin > div  {
+	transition: max-height 0s, max-width 0s !important;
+	max-width: 0px;
+}
 .game:has(.onload:hover) .row:first-child > div:nth-child(1) > div > hr:nth-child(3) {
 	z-index: 1000600000;
 }
@@ -158,6 +162,11 @@ hr {
 	transition: transform 0s;
 	transform: scale(1.0);
 }
+.acc:hover ~ .spiin > div  {
+	/* NOTE: see selector a while down for enabling the .spiin'ers . */
+	transition: max-height 0s, max-width 0s !important;
+	max-width: 0px;
+}
 .row > div > div:has(> div:nth-child(2):hover) > hr:nth-child(3) {
 	transition: max-height +transmax, z-index 0s;
 	z-index: 1000000000;
@@ -184,13 +193,17 @@ hr {
 	transition: max-height 0s, z-index 0s !important;
 	z-index: 0;
 }
-.row > div:has(div > hr:nth-child(3):hover) :is(hr:first-child, div > .acc > hr:first-child) {
+.row > div:has(div > hr:nth-child(3):hover) /*FIXME: this is also bug? */ :is(hr:first-child, div > .acc > hr:first-child) {
 	transition: transform 0s;
 	transform: scale(0.0);
 }
+.row > div > div:has(> hr:nth-child(3):hover) > .spiin > div {
+	transition: max-height +transmax, max-width 0s; /*TODO: is this conflicting with other?*/
+	max-width: 1023vw;
+}
 /*spawn spinner*/
 .game:has(.row > div > div > div:nth-child(2) > hr:last-child:hover) .spiin > div {
-	transition: max-height 0s;
+	transition: max-height 0s, max-width +transmax; /*TODO: is this conflicting with other?*/
 	max-height: 100vh;
 }
 /*delete food*/
@@ -272,8 +285,9 @@ OO
 }
 .spiin > div {
 	position: absolute;
-	transition: max-height +transmax;
+	transition: max-height +transmax, max-width +transmax;
 	max-height: 0.001px;
+	max-width: 1069vw;
 
 	background-color: blue;
 	color: white;
@@ -290,12 +304,12 @@ OO
 	transform: rotateZ(1deg);
 }
 .game:has(.onload:hover) .spiin > div {
-	transition: max-height 0s;
+	transition: max-height 0s, max-width 0s;
 	max-height: 100vh;
 }
 
 .game:has(.spiin:hover) .spiin > div {
-	transition: max-height 0s;
+	transition: max-height 0s, max-width +transmax;
 	max-height: 0px;
 }
 
