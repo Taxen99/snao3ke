@@ -159,7 +159,7 @@ hr {
 	transform: scale(1.0);
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:nth-child(3) {
-	transition: max-height +transmax, z-index 0s;
+	/* transition: max-height +transmax, z-index 0s; */ /*NOTE: this is done below. and it works because css id weird*/
 	z-index: 1000000000;
 }
 .row > div > div:has(> div:nth-child(2):hover) > hr:first-child {
@@ -172,7 +172,7 @@ hr {
 }
 /*deletion!*/
 .game:has(.row > div > div > div:nth-child(2):hover):not(:has(.row > div > div > div:nth-child(2) > hr:last-child:hover)) .row > div > div > hr:nth-child(3) {
-	transition: max-height 0s, z-index 214748s linear;
+	transition: max-height 0s, z-index 0s;
 	max-height: 1000vh;
 }
 
