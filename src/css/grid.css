@@ -334,7 +334,7 @@ OO
 	transition: top 0.1s linear 1s;
 }
 
-.game:has(.moveright:hover) .row > div > div > hr:first-child {
+.game:has(.moveright:hover):has(:is(.left:target, .right:target, .up:target, .down:target)) .row > div > div > hr:first-child {
 	transition: max-height +transmax, max-width 0s;
 	max-width: 100006vw;
 }
