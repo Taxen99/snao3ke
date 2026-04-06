@@ -268,6 +268,62 @@ OO
 	/* animation: tilt-shaking 0.5s linear 0s infinite; */
 }
 
+.bottom-box > a {
+	position: absolute;
+}
+
+.mleft {
+	top: 2em;
+	left: 0em;
+}
+.mright {
+	top: 2em;
+	left: 4em;
+}
+.mup {
+	top: 0em;
+	left: 2em;
+}
+.mdown {
+	top: 4em;
+	left: 2em;
+}
+
+.game:has(.left:target) .mright {
+	display: none;
+}
+.game:has(.right:target) .mleft {
+	display: none;
+}
+.game:has(.up:target) .mdown {
+	display: none;
+}
+.game:has(.down:target) .mup {
+	display: none;
+}
+
+.onload {
+	position: absolute;
+	left: 8em;
+	width: 8em;
+	height: 3em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #ffc9b9;
+	color: #7e4040;
+	z-index: 2147483647;
+	transition: z-index +transmax, top +transmax;
+	top: 0px;
+	/* background-color: #ac2b2b22; */
+}
+
+.onload:hover {
+	transition: 0s;
+	z-index: -1000000;
+	top: -1000vh;
+}
+
 .moveright {
 	position: absolute;
 	width: 300vw;

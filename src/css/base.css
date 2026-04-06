@@ -31,16 +31,3 @@ body {
 	z-index: 1;
 	background-color: black;
 }
-
-.onload {
-	position: absolute;
-	inset: 0;
-	z-index: 2147483647;
-	transition: z-index +transmax;
-	background-color: #ac2b2b22;
-}
-
-.onload:hover {
-	transition: z-index 0s linear 0s;
-	z-index: -1000000;
-}

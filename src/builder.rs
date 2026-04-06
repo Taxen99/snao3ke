@@ -108,16 +108,16 @@ impl Builder {
                 html.anchor_target("right");
                 html.anchor_target("up");
                 html.anchor_target("down");
-                html.div("onload", |_| ());
                 // self.emit_dbg_grid(html, css);
                 self.emit_segments(html, css);
                 // html.div("dbg", |html| {})
                 html.div("bottom-box", |html| {
                     html.p_text("moveright", "Move :)");
-                    html.a("", "#left", "left");
-                    html.a("", "#right", "right");
-                    html.a("", "#up", "up");
-                    html.a("", "#down", "down");
+                    html.a("mleft", "#left", "left");
+                    html.a("mright", "#right", "right");
+                    html.a("mup", "#up", "up");
+                    html.a("mdown", "#down", "down");
+                    html.div("onload", |html| html.p_text("", "Hover to begin"));
                 });
             });
         });
@@ -142,6 +142,7 @@ impl Builder {
                         ));
                     }
                 }
+                html.a("", "", "restart");
             });
             html.div("die-message-self die-message", |html| {
                 for (i, x) in SELFCEST_DEATH_MESSAGES.iter().enumerate() {
@@ -158,6 +159,7 @@ impl Builder {
                         ));
                     }
                 }
+                html.a("", "", "restart");
             });
         });
     }
