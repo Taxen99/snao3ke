@@ -20,7 +20,7 @@ fn post_css(mut css: String) -> String {
     css
 }
 
-const GRID_W: usize = 8;
+const GRID_W: usize = 12;
 
 const WALL_DEATH_MESSAGES: &[&str] = &[
     "You died - of <b>Wall</b>. How will you ever recover from such an embarrassment.",

@@ -33,13 +33,13 @@ hr {
 
 .row {
 	min-width: 512px;
-	height: 64px;
+	height: 42.66px;
 	display: flex;
 }
 
 .row > div {
-	min-width: 64px;
-	height: 64px;
+	min-width: 42.66px;
+	height: 42.66px;
 	/**/
 	position: relative;
 	/* transition: z-index +transmax;
