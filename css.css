@@ -1,7 +1,0 @@
-div {
-	margin: 3em;
-	width: 100px;
-	height: 200px;
-	border-image: url("/border.png") 32
-  fill / 32px / 32px space;
-}
