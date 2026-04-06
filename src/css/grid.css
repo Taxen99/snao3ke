@@ -85,7 +85,7 @@ hr {
 	transform: scale(0.001);
 	transition: transform +transmax;
 }
-.game:has(.acc > hr:first-child:hover) .die {
+.game:has(.acc > hr:first-child:hover) :is(.die, .die-message-self) {
 	transition: 0s;
 	transform: scale(1.0);
 }
@@ -294,9 +294,27 @@ OO
 	inset: 0;
 	z-index: 2147483641;
 	transform: scale(0.0);
-	background-color: burlywood;
-	color: black;
+	background-color: #ffc9b9;
+	color: #7e4040;
 	transition: transform +transmax;
+	border: 10px solid black;
+	border-image: repeating-linear-gradient(45deg, skyblue, pink, white, skyblue 30px) 10;
+	padding: 1em;
+	overflow: hidden;
+}
+
+.die-message-self {
+	transition: transform +transmax;
+	transform: scale(0.0);
+}
+.die-message {
+	position: absolute;
+	height: 100%;
+	background-color: #ffc9b9;
+}
+
+.die-message > p {
+	display: none;
 }
 
 /* spiin */

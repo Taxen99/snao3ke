@@ -17,6 +17,7 @@ pub fn wrap_html_with_base(s: &str) -> String {
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <meta name="csrf-token" content="IpnevSl5b-5qlw91HdrIe6wiBVN2uH9vRsD9vF4JCYgVmQHNlEEXso3M8hx2RiqRunM8dfPCjw9tfpQ6pDvbJQ">
 </head>
 <body>
 {s}

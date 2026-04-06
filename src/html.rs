@@ -77,8 +77,9 @@ fn emit_el(s: &mut String, el: &str, class: &str, mut cb: impl FnMut(&mut String
 fn emit_p(s: &mut String, class: &str, content: &str) {
     if class.trim().is_empty() {
         s.push_str(&format!(r##"<p>{content}</p>"##));
+    } else {
+        s.push_str(&format!(r##"<p class="{class}">{content}</p>"##));
     }
-    s.push_str(&format!(r##"<p class="{class}">{content}</p>"##));
 }
 fn emit_tiny_p(s: &mut String) {
     s.push_str("<p></p>");

@@ -22,6 +22,50 @@ fn post_css(mut css: String) -> String {
 
 const GRID_W: usize = 8;
 
+const WALL_DEATH_MESSAGES: &[&str] = &[
+    "You died - of <b>Wall</b>. How will you ever recover from such an embarrassment.",
+    "The wall was wearing a really cute bow tie, and it was blushing at you profusely. Without thinking, you rammed yourself into its sweet but deadly embrace. Long live love.",
+    "Once upon a time there was a big wall called Big Wall. This is the wall that you just ran into. You ran into Big Wall and died. Isn't that just profound?",
+    "I really hope you appreciate these death messages - that I took the time to write out <i>several</i> short snippets for you to see everytime you got hit in the head by Big Wall.",
+    "Why are walls so irresistably cute. It's a hazard! We need to make walls ugly again.",
+    "When Big Wall says, 'please ram your head into my wall i prommy it wont kill you,' you mustn't listen. The Walls are decievers!",
+    "You looked at your reflection in the wall and died of embarrassment. Embarrassing!!",
+    "When you think of Walls, you probably think of cute, lovable little stones. This is <b>WRONG</b>. Walls are deadly and need to be erradicated!",
+    "No matter how tough one may be, the intimidating power of <i>Wall</i> will always win.",
+    "Ah, looks like you ran into a wall. <i>Did you know that running into walls is bad for your health?</i> This is because walls are made of stone, and will rapidly deaccelerate you upon impact, resulting in minor head trauma and major character death.",
+    "Fucking Walls, am I right?",
+    "You asked the wall out on a date. You literally died of of embarrasment.",
+    "What if the wall is just another part of you, and by trying to date the wall, you are actually commiting the <b>crime</b> of incest and are partaking the godless activity known as pro-shopping. <i>(just think of the clothes!)</i>",
+    "Are you high, because you just fell of a wall.",
+    "Are you into me, because you just rammed your head into a wall. (what that doesn't make sense? no you don't make sense!)",
+    "When no one is there to kill you - Wall is there to kill you.",
+    "Secret ending: You asked Wall out on a date and it said yes!!! Now you are married and have 3 children. This is the mostest happiest outcomest everest.",
+];
+
+const SELFCEST_DEATH_MESSAGES: &[&str] = &[
+    "You tried to ask your tail out on a date, but it already had a partner :(:(:(",
+    "Selfcest always seemed like a good idea, until you saw that your self had a <i>lot</i> of teeth and was really scary and tried to bite your head off. In an unfortunate turn of events, it succeded.",
+    "The powerful jaws of your tail snapped your head off.",
+    "You killed yourself. Uh oh.",
+    "You cheated on the Wall with your own tail. There were lot's of kisses, but then Wall came back for revenge.",
+    "You died. Too bad! Try again <sup>Try again...</sup>",
+    "'you're soo cute,' your tail said. 'you too im so in luv with u bro' you replied. As the inevitable onset of late stage Yaoi threatened to corrupt this beautiful game of snake, the surrounding presence of Wall killed you both.",
+    "You found the secret-est messege. Either you got really lucky or you played <i>wayyyy</i> to much snake. In any case, you should brag to your friends.",
+    "When life gives you lemons, don't ram your head into your butt. It won't end well.",
+    "Why live when you can have say gex with your tail. This is the question that every philosofer <sup>(that is how you spell that word)</sup> ponders on their death bed.",
+    "Owo uwu.",
+    "'Mjau', said your tail. 'Jag älskar dig,' said another portion of your tail. Enthralled by the beautiful words, you approached with abandon - and died a gruesome death.",
+    "Why, in this cruel world, does selfcest always end in death. Can't we ship in peace!?",
+    "When ramming yourself, take care not to accidentally die. Doing so is considered to be bad practice and will anger your local catholic priest.",
+    "The Pope died so selfcest could prosper! Long live snakeXsnake-tail shipping!",
+    "Do you think tails are cute, because you just walked straight into one. Leave a 300-word essay in the comments if you agree.",
+    "You tried to return to warm embrace of you wife (also known as the part of you body that isn't your head) but instead of her lovely eyes, you found the cold stare of a Mimic! It swallowed you whole.",
+    "Your tail is genderfluid. This is because <i>tail</i> is Greek for Yaoi, but is also Greek for Yuri. The more you Greek.",
+    "Fun fact: When designing <i>Snake</i>, acclaimed videos game composer Tony Gaster coined the term <i>selfcest</i> to describe the action of the reaction of the subactionary intensity often found while digging in a garbage can late at night; thus concluding the trilogy of fashion-tales (straight-from-the-source) that had made his career.",
+    "Your tail called you cute and TheN YoU KIssSEd!! Everyone lived happily ever after. Except for the part where you died but that's a 'detaljfråga'",
+    "Secret ending: After marrying Wall, you asked it and your tail if they wanted to be in a poly relationship with you and they said yes. Now your a happy throuple.",
+];
+
 // bad name. this is the neighbor row/col-indices for each direction
 // struct DirectionIndices {
 //     left: Option<usize>,
@@ -59,9 +103,7 @@ impl Builder {
         html.div("outerest", |html| {
             html.div("game", |html| {
                 //
-                html.div("die", |html| {
-                    html.buf().push_str("<h1>Thou Hast Died</h1>");
-                });
+                self.emit_death(html, css);
                 html.anchor_target("left");
                 html.anchor_target("right");
                 html.anchor_target("up");
@@ -80,6 +122,44 @@ impl Builder {
             });
         });
         // html.p_text("debug2", "FOO: ");
+    }
+    fn emit_death(&self, html: &mut HtmlBuilder, css: &mut String) {
+        html.div("die", |html| {
+            html.buf().push_str("<h1>Thou Hast Died</h1>");
+            let possible_endings = "abcdefghijklmnopqrstuvwxyz0123456789-_";
+            html.div("die-message-wall die-message", |html| {
+                for (i, x) in WALL_DEATH_MESSAGES.iter().enumerate() {
+                    html.p_text("", x);
+                    let chars = possible_endings.chars();
+                    let chars = chars.skip(i).step_by(WALL_DEATH_MESSAGES.len());
+                    for c in chars {
+                        css.push_str(&format!(
+                            ".die-message-wall:is(html:has(meta:last-of-type[content^='{1}' i]) .die-message-wall) > p:nth-child({0}) {{
+                                display: block;
+                            }}
+                        ",
+                            i + 1, c
+                        ));
+                    }
+                }
+            });
+            html.div("die-message-self die-message", |html| {
+                for (i, x) in SELFCEST_DEATH_MESSAGES.iter().enumerate() {
+                    html.p_text("", x);
+                    let chars = possible_endings.chars();
+                    let chars = chars.skip(i).step_by(WALL_DEATH_MESSAGES.len());
+                    for c in chars {
+                        css.push_str(&format!(
+                            ".die-message-self:is(html:has(meta:last-of-type[content^='{1}' i]) .die-message-self) > p:nth-child({0}) {{
+                                display: block;
+                            }}
+                        ",
+                            i + 1, c
+                        ));
+                    }
+                }
+            });
+        });
     }
     fn emit_dbg_grid(&self, html: &mut HtmlBuilder, css: &mut String) {
         html.div("dbggrid", |html| {
