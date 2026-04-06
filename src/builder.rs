@@ -52,7 +52,6 @@ impl Builder {
         let mut html_buf = String::new();
         let mut html = HtmlBuilder::from(&mut html_buf);
         let mut css = load_css();
-        html.p_text("foo", "bar");
         self.emit_game(&mut html, &mut css);
         (html_buf, post_css(css))
     }
@@ -71,7 +70,6 @@ impl Builder {
                 // self.emit_dbg_grid(html, css);
                 self.emit_segments(html, css);
                 // html.div("dbg", |html| {})
-                html.p_text("debug", "FOO: ");
                 html.div("bottom-box", |html| {
                     html.p_text("moveright", "Move :)");
                     html.a("", "#left", "left");
@@ -136,7 +134,7 @@ impl Builder {
                         css.push_str(&format!(
                             r##"
                                 .game:has({2}):has(.row > div:nth-child({0}) > div > hr:first-child:hover) .row > div:nth-child({1}) > div > div:nth-child(2) {{
-                                    max-height: 500vh;
+                                    max-height: 100000vh;
                                 }}
                             "##,
                             index + 1, val + 1, dir_sel

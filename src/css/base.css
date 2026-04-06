@@ -32,18 +32,6 @@ body {
 	background-color: black;
 }
 
-.debug {
-	position: absolute;
-	background-color: white;
-	z-index: 210000000;
-	font-size: large;
-}
-.debug::after {
-	transition: content +transmax;
-	transition-behavior: allow-discrete;
-	content: "none";
-}
-
 .onload {
 	position: absolute;
 	inset: 0;
