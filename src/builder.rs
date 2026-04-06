@@ -144,6 +144,7 @@ impl Builder {
                 }
                 html.p("", |html| {
                     html.a("", "", "restart");
+                    html.buf().push_str("<span>hover to see final position</span>");
                 });
             });
             html.div("die-message-self die-message", |html| {
@@ -163,6 +164,7 @@ impl Builder {
                 }
                 html.p("", |html| {
                     html.a("", "", "restart");
+                    html.buf().push_str("<span>hover to see final position</span>");
                 });
             });
         });

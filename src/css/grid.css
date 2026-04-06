@@ -358,6 +358,16 @@ OO
 	display: none;
 }
 
+.die:has(.die-message > p:last-child > span:hover) {
+	opacity: 0.2;
+}
+.die-message > p:last-child > span {
+	display: block;
+    font-size: 0.8em;
+    margin-top: 1em;
+    text-decoration: underline;
+}
+
 /* spiin */
 
 .spiin {
