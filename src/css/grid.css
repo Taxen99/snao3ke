@@ -253,7 +253,7 @@ OO
 	/* animation: tilt-shaking 0.5s linear 0s infinite; */
 }
 
-.bottom-box > a {
+.bottom-box > p.pm {
 	position: absolute;
 }
 

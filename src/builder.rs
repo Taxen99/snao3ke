@@ -113,10 +113,10 @@ impl Builder {
                 // html.div("dbg", |html| {})
                 html.div("bottom-box", |html| {
                     html.p_text("moveright", "Move :)");
-                    html.a("mleft", "#left", "left");
-                    html.a("mright", "#right", "right");
-                    html.a("mup", "#up", "up");
-                    html.a("mdown", "#down", "down");
+                    html.p("pm mleft", |html| html.a("", "#left", "left"));
+                    html.p("pm mright", |html| html.a("", "#right", "right"));
+                    html.p("pm mup", |html| html.a("", "#up", "up"));
+                    html.p("pm mdown", |html| html.a("", "#down", "down"));
                     html.div("onload", |html| html.p_text("", "Hover to begin"));
                 });
             });

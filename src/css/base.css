@@ -30,4 +30,5 @@ body {
 	/* overflow: hidden; */
 	z-index: 1;
 	background-color: black;
+	margin-bottom: 15em;
 }
