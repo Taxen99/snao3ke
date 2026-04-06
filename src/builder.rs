@@ -68,7 +68,7 @@ impl Builder {
                 html.anchor_target("up");
                 html.anchor_target("down");
                 html.div("onload", |_| ());
-                self.emit_dbg_grid(html, css);
+                // self.emit_dbg_grid(html, css);
                 self.emit_segments(html, css);
                 // html.div("dbg", |html| {})
                 html.p_text("debug", "FOO: ");
