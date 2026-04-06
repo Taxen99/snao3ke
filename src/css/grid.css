@@ -242,15 +242,28 @@ OO
 
 */
 
+/* @keyframes tilt-shaking {
+  0% { left: 10px; }
+  25% { left: 30px; }
+  50% { left: -30px; }
+  75% { left: 4px; }
+  100% { left: 0px; }
+} */
+
 .bottom-box {
 	position: absolute;
 	top: 600px;
+	/* animation: tilt-shaking 0.5s linear 0s infinite; */
 }
 
 .moveright {
-	position: relative;
-	top: 0px;
-	transition: top 0s linear 1s;
+	position: absolute;
+	width: 300vw;
+	height: 300vh;
+	top: -100vh;
+	left: -100vw;
+	z-index: 10;
+	transition: top 0.1s linear 1s;
 }
 
 .game:has(.moveright:hover) .row > div > div > hr:first-child {
@@ -259,7 +272,7 @@ OO
 }
 .moveright:hover {
 	transition: 0s;
-	top: -10000px;
+	top: -100000vw;
 }
 
 /* Death */
