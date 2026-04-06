@@ -29,13 +29,13 @@ pub fn wrap_html_with_base(s: &str) -> String {
 pub fn write_output(html: &str, css: &str) {
     let _ = std::fs::create_dir("output");
     std::fs::write("output/index.html", &wrap_html_with_base(html)).unwrap();
+    std::fs::write("output/ao3.html", html).unwrap();
     std::fs::write("output/style.css", css).unwrap();
 }
 
 fn main() {
     let (html, css) = build();
     {
-        let html = wrap_html_with_base(&html);
         let (html, css) = resolve_resources((&html, &css), |path| format!("../res/{}", path));
         write_output(&html, &css);
     }
