@@ -316,7 +316,7 @@ OO
 	top: -100vh;
 	left: -100vw;
 	z-index: 10;
-	transition: top 0.1s linear 1s;
+	transition: top 0.1s linear 0.7s;
 }
 
 .game:has(.moveright:hover):has(:is(.left:target, .right:target, .up:target, .down:target)) .row > div > div > hr:first-child {
@@ -354,7 +354,7 @@ OO
 	background-color: #ffc9b9;
 }
 
-.die-message > p {
+.die-message > p:not(:last-child) {
 	display: none;
 }
 

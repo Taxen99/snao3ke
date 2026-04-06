@@ -22,8 +22,10 @@ impl<'a> HtmlBuilder<'a> {
     //     }
     // }
     pub fn anchor_target(&mut self, target: impl AsRef<str>) {
-        self.buf
-            .push_str(&format!(r#"<a class="{0}" id="{0}"></a>"#, target.as_ref()));
+        self.buf.push_str(&format!(
+            r#"<a class="{0}" id="{0}" name="{0}"></a>"#,
+            target.as_ref()
+        ));
     }
     pub fn a(&mut self, class: impl AsRef<str>, href: impl AsRef<str>, content: impl AsRef<str>) {
         self.buf.push_str(&format!(

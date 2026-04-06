@@ -142,7 +142,9 @@ impl Builder {
                         ));
                     }
                 }
-                html.a("", "", "restart");
+                html.p("", |html| {
+                    html.a("", "", "restart");
+                });
             });
             html.div("die-message-self die-message", |html| {
                 for (i, x) in SELFCEST_DEATH_MESSAGES.iter().enumerate() {
@@ -159,7 +161,9 @@ impl Builder {
                         ));
                     }
                 }
-                html.a("", "", "restart");
+                html.p("", |html| {
+                    html.a("", "", "restart");
+                });
             });
         });
     }
