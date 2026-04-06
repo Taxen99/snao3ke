@@ -364,7 +364,7 @@ OO
 	position: absolute;
 	/* z-index: 2; */
 	transition: transform 36000s linear;
-	transform: rotateZ(2147483647deg);
+	transform: rotate(2147483647deg);
 	z-index: 0;
 }
 .spiin > div {
@@ -385,7 +385,7 @@ OO
 
 .game:has(.onload:hover) .spiin {
 	transition: transform 0s;
-	transform: rotateZ(1deg);
+	transform: rotate(1deg);
 }
 .game:has(.onload:hover) .spiin > div {
 	transition: max-height 0s, max-width 0s;
